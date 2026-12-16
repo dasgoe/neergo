@@ -1,4 +1,4 @@
-/* NEERGO v0.7 — Success-Bundle: écouter, lire, écrire, parler.
+/* NEERGO v0.9 — Success-Bundle: écouter, lire, écrire, parler.
    Geen accounts. Voortgang op het toestel. Gratis: data/demo.json. Betaald: POST api/unlock (Cloudflare).
    Testfase op GitHub Pages: code TEST-2027 laadt data/pack-test.json (alleen op onderstaande adressen). */
 (function () {
@@ -120,10 +120,12 @@
         '<span class="meter"><i style="width:' + Math.round(done / all.length * 100) + '%"></i></span></span><span class="row-n">' + done + "/" + all.length + "</span></button>";
     });
     html += "</div>";
-    if (!PACK) html += '<div class="codebox"><div><b>Tu as un code ?</b><small>Débloque toutes les séries.</small></div><button class="codebtn" id="toLock">Entrer mon code</button></div>';
+    if (!PACK) html += '<form class="codebox" id="codeForm" autocomplete="off"><label for="code">Tu as un code ? Entre-le ici :</label>' +
+      '<div class="coderow"><input type="text" id="code" placeholder="NEER-XXXX-XXXX" maxlength="20" required><button class="codebtn" type="submit" id="go">OK</button></div>' +
+      '<p class="error" id="err" role="alert"></p><p class="small muted">Pas de code ? Tes parents peuvent l\'acheter sur <a href="index.html">la page parents</a>.</p></form>';
     $screen.innerHTML = html;
     each(".row", function (b) { b.onclick = function () { runModule(b.getAttribute("data-m")); }; });
-    if (byId("toLock")) byId("toLock").onclick = function () { showLock(); };
+    if (byId("codeForm")) bindCodeForm();
   }
 
   // ---------- module-run ----------
@@ -295,6 +297,9 @@
       '<a class="link" href="#" id="hubLink">Retour aux exercices gratuits</a>';
     byId("share").href = shareLink();
     byId("hubLink").onclick = function (e) { e.preventDefault(); showHub(); };
+    bindCodeForm();
+  }
+  function bindCodeForm() {
     byId("codeForm").onsubmit = function (e) {
       e.preventDefault();
       var code = byId("code").value.trim().toUpperCase(), btn = byId("go"), err = byId("err");
@@ -319,12 +324,12 @@
 
   // ---------- start ----------
   $back.onclick = function (e) { e.preventDefault(); showHub(); };
-  window.addEventListener("hashchange", function () { if (location.hash === "#code" && FREE && !PACK) showLock(); });
+  window.addEventListener("hashchange", function () { if (location.hash === "#code" && FREE && !PACK) { showHub(); if (byId("code")) byId("code").focus(); } });
   paintStats();
   getJSON("data/demo.json").then(function (free) {
     FREE = free;
     var saved = load("code", null);
-    if (!saved) return location.hash === "#code" ? showLock() : showHub();
+    if (!saved) { showHub(); if (location.hash === "#code" && byId("code")) byId("code").focus(); return; }
     $screen.innerHTML = '<p class="sub">Chargement…</p>';
     return unlock(saved).then(function (pack) { PACK = pack; showHub(); }).catch(function (x) {
       if (x.message !== MESSAGES.network) save("code", null);

@@ -216,3 +216,16 @@ details p { margin-top: 8px; color: var(--muted); }
 .p-nav .navbtn:hover { background: var(--text); color: var(--bg); }
 .btn.second { background: var(--s1); border: 2px solid var(--text); box-shadow: none; margin-top: 6px; }
 .btn.second:active { transform: none; }
+
+a.brand { text-decoration: none; }
+.sitelink { color: var(--muted); font-size: .85rem; font-weight: 700; text-decoration: none; border: 1px solid var(--s2); border-radius: 999px; padding: 6px 12px; }
+.sitelink:hover { color: var(--text); }
+.codebox { display: block; }
+.codebox label { margin-bottom: 10px; }
+.coderow { display: flex; gap: 8px; }
+.coderow input[type=text] { margin: 0; flex: 1; min-width: 0; font-size: 1rem; letter-spacing: 1px; }
+.codebox .error { margin: 8px 0 0; min-height: 0; }
+.codebox .small { margin-top: 8px; }
+.codebox a { color: var(--text); }
+.coderow input[type=text] { background: var(--bg); border: 2px solid var(--s2); }
+.coderow input[type=text]:focus { border-color: var(--lime); }
