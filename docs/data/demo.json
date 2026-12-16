@@ -1,0 +1,53 @@
+[
+ {
+  "id": "d1",
+  "layer": "heures",
+  "nl": "De film begint om half acht.",
+  "key": "half acht",
+  "q": "À quelle heure commence le film ?",
+  "options": [
+   "7h30",
+   "8h30",
+   "7h00",
+   "8h00"
+  ],
+  "correct": 0,
+  "tip": "« half acht » = une demi-heure AVANT huit heures → 7h30. Le piège le plus classique.",
+  "label": "HEURES & JOURS",
+  "audio": ""
+ },
+ {
+  "id": "d2",
+  "layer": "liens",
+  "nl": "Ik kom niet naar de training, want ik ben ziek.",
+  "key": "want ik ben ziek",
+  "q": "Pourquoi il ne vient pas à l'entraînement ?",
+  "options": [
+   "Il est malade",
+   "Il a un examen",
+   "Il n'a pas de vélo",
+   "Il est en retard"
+  ],
+  "correct": 0,
+  "tip": "« want » = parce que. La raison arrive juste après.",
+  "label": "MOTS-LIENS",
+  "audio": ""
+ },
+ {
+  "id": "d3",
+  "layer": "liens",
+  "nl": "Een ticket kost vijftien euro, maar voor kinderen is het gratis.",
+  "key": "maar voor kinderen is het gratis",
+  "q": "Combien paie un enfant ?",
+  "options": [
+   "Rien",
+   "15 €",
+   "5 €",
+   "50 €"
+  ],
+  "correct": 0,
+  "tip": "« maar » = mais. L'info qui compte vient souvent APRÈS « maar ».",
+  "label": "MOTS-LIENS",
+  "audio": ""
+ }
+]
