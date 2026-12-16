@@ -229,3 +229,38 @@ a.brand { text-decoration: none; }
 .codebox a { color: var(--text); }
 .coderow input[type=text] { background: var(--bg); border: 2px solid var(--s2); }
 .coderow input[type=text]:focus { border-color: var(--lime); }
+
+/* ===== v0.10: ouderpagina in de stijl van de Facebook-post (donker, rustig) ===== */
+body.parent { --bg: #0B0F19; --s1: #141B2B; --s2: #1C2438; --text: #FFFFFF; --muted: #A9B3C4; background: var(--bg); color: var(--text); }
+body.parent .wrap { max-width: 620px; }
+body.parent a { color: inherit; }
+.p-nav .navbtn { border-color: #FFFFFF; }
+.p-nav .navbtn:hover { background: #fff; color: #0B0F19; }
+.tag { display: inline-block; background: var(--lime); color: #000; font-weight: 900; font-size: .95rem; padding: 8px 14px; border: 2px solid #000; box-shadow: 4px 4px 0 #000; border-radius: 10px; margin-bottom: 22px; }
+.p-hero h1 { font-size: 2.7rem; line-height: 1.02; letter-spacing: -.02em; font-weight: 900; margin-bottom: 18px; }
+.p-hero .lead { color: var(--muted); font-size: 1.1rem; }
+.btn.second { background: transparent; color: #fff; border: 2px solid #fff; box-shadow: none; }
+.p-who { display: flex; align-items: center; gap: 16px; margin-top: 34px; }
+.p-who img { width: 72px; height: 72px; border-radius: 50%; border: 3px solid var(--lime); object-fit: cover; flex: none; }
+.p-who strong { display: block; font-size: 1.1rem; }
+.p-who span { color: var(--muted); font-size: .95rem; }
+.demo.phone { max-width: 360px; margin: 18px auto 0; background: var(--bg); border: 12px solid #1E2638; border-radius: 44px; padding: 28px 20px 24px; box-shadow: 0 24px 60px rgba(0,0,0,.55); }
+.demo.phone .play { background: var(--s1); }
+.demo.phone .wave i { background: var(--s2); }
+.demo.phone .audio.playing .wave i { background: #fff; }
+.demo.phone .opt { background: var(--s1); color: #fff; }
+.demo.phone .opt:hover:not([disabled]) { background: var(--s2); }
+.demo.phone .opt.good { background: var(--good); color: #000; }
+.demo.phone .tip { color: var(--muted); }
+.demo.phone .tip b { color: var(--lime); }
+.ticks li::before { color: var(--lime); }
+.steps li::before { background: var(--s1); }
+details { border-color: var(--s2) !important; }
+details p { color: var(--muted); }
+.price-box { background: var(--s1); border-radius: 20px; padding: 32px 22px; }
+.price-box .muted { color: var(--muted); }
+body.parent .foot, body.parent .foot a { color: var(--muted); }
+@media (min-width: 900px) { .p-hero h1 { font-size: 3.4rem; } }
+body.parent .btn { color: #000; }
+body.parent .btn.second { color: #fff; }
+.p-hero h1 { font-size: 2.3rem; }
