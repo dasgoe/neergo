@@ -1,4 +1,4 @@
-/* NEERGO v0.4 — Success-Bundle: écouter, lire, écrire, parler.
+/* NEERGO v0.5 — Success-Bundle: écouter, lire, écrire, parler.
    Geen accounts. Voortgang op het toestel. Gratis: data/demo.json. Betaald: POST api/unlock (Cloudflare).
    Testfase op GitHub Pages: code TEST-2027 laadt data/pack-test.json (alleen op onderstaande adressen). */
 (function () {
@@ -84,13 +84,13 @@
     speechSynthesis.speak(u);
   }
   function voiceNote(src) {
-    if (src) return "";
-    return '<p class="audio-note">' + (nlVoice ? "Voix de test de ton appareil. La vraie voix arrive bientôt." : "Pas de voix néerlandaise sur cet appareil. Essaie un autre navigateur.") + "</p>";
+    if (src || nlVoice) return "";
+    return '<p class="audio-note">Pas de voix néerlandaise sur cet appareil. Essaie Chrome ou Safari.</p>';
   }
   function audioCard(withSpeeds) {
     return '<div class="audio" id="card"><button class="play" id="play" aria-label="Écouter">▶</button>' +
       '<div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>' +
-      (withSpeeds ? '<div class="speeds"><button class="speed' + (rate < 1 ? " on" : "") + '" data-r="0.75">0.75x lent</button><button class="speed' + (rate >= 1 ? " on" : "") + '" data-r="1">1x normal</button></div>' : "") +
+      (withSpeeds ? '<div class="speeds"><button class="speed' + (rate < 1 ? " on" : "") + '" data-r="0.75">Lent</button><button class="speed' + (rate >= 1 ? " on" : "") + '" data-r="1">Normal</button></div>' : "") +
       "%NOTE%</div>";
   }
   function wireSpeeds() {
@@ -113,17 +113,16 @@
   // ---------- hub ----------
   function showHub() {
     stopAudio(); $back.hidden = true; top();
-    var html = '<div class="kicker">' + (PACK ? "Accès complet" : "Exercices gratuits") + '</div><h2 class="hub-title">Tu t\'entraînes à quoi ?</h2><div class="tiles">';
+    var html = '<h1 class="h1">Choisis ton entraînement</h1><div class="rows">';
     MODULES.forEach(function (m) {
       var all = pool(m.id), done = all.filter(function (it) { return isDone(it.id); }).length;
-      
-      html += '<button class="tile" data-m="' + m.id + '"><span class="tile-icon">' + m.icon + '</span><span class="tile-body"><b>' + m.name + "</b><small>" + esc(m.line) + "</small>" +
-        '<span class="meter"><i style="width:' + Math.round(done / all.length * 100) + '%"></i></span><small class="count">' + done + "/" + all.length + (PACK ? "" : " gratuits") + "</small></span></button>";
+      html += '<button class="row" data-m="' + m.id + '"><span class="row-ico" aria-hidden="true">' + m.icon + '</span><span class="row-txt"><b>' + m.name + "</b><small>" + esc(m.line) + "</small>" +
+        '<span class="meter"><i style="width:' + Math.round(done / all.length * 100) + '%"></i></span></span><span class="row-n">' + done + "/" + all.length + "</span></button>";
     });
     html += "</div>";
-    if (!PACK) html += '<div class="panel lockteaser"><b>🔒 La suite est verrouillée</b><p class="sub">Avec un code : toutes les séries des 4 modules.</p><button class="btn ghost" id="toLock">J\'ai un code</button></div>';
+    if (!PACK) html += '<button class="textlink" id="toLock">🔒 Tout débloquer avec un code ›</button>';
     $screen.innerHTML = html;
-    each(".tile", function (b) { b.onclick = function () { runModule(b.getAttribute("data-m")); }; });
+    each(".row", function (b) { b.onclick = function () { runModule(b.getAttribute("data-m")); }; });
     if (byId("toLock")) byId("toLock").onclick = function () { showLock(); };
   }
 
@@ -142,7 +141,7 @@
     var go = function (ok) { if (ok) run.score++; else run.wrong.push(it); };
     var advance = function () { if (last) endModule(); else { run.i++; next(); } };
     var head = '<div class="progress"><div id="bar" style="width:' + (run.i / run.items.length * 100) + '%"></div></div>' +
-      '<span class="qtag">' + esc(it.label) + " · " + (run.i + 1) + "/" + run.items.length + "</span>";
+      '<p class="qtag">' + esc(it.label) + " · " + (run.i + 1) + "/" + run.items.length + "</p>";
     ({ audition: renderAudition, lecture: renderLecture, ecrit: renderEcrit, oral: renderOral })[it.type](it, head, go, last, advance);
   }
   function endModule() {
@@ -197,7 +196,7 @@
         else if (sel) { el.classList.add("bad"); wrongPick = true; }
       });
       var ok = !wrongPick && !missed;
-      byId("check").disabled = true; byId("none").disabled = true;
+      byId("check").parentNode.classList.add("done-hide");
       go(ok); reward(ok, it.id);
       feedback(ok, ok ? "Bien vu ! +10 XP" : (missed ? "Il y avait un problème caché :" : "Ça, c'était correct :"), '<p class="tip">' + esc(it.tip) + "</p>", last, advance);
     };
@@ -237,7 +236,7 @@
       ];
       var ok = checks.every(function (c) { return c.ok; });
       if (ok) { reward(true, it.id, 20); go(true); } else { go(false); paintStats(); }
-      byId("check").disabled = true; each("textarea", function (t) { t.readOnly = true; }); each(".chip", function (c) { c.disabled = true; });
+      byId("check").classList.add("done-hide"); each("textarea", function (t) { t.readOnly = true; }); each(".chip", function (c) { c.disabled = true; });
       feedback(ok, ok ? "Texte complet ! +20 XP" : "Presque. Ce qui manque :",
         '<ul class="checks">' + checks.map(function (c) { return '<li class="' + (c.ok ? "y" : "n") + '">' + (c.ok ? "✓ " : "✗ ") + esc(c.t) + "</li>"; }).join("") + "</ul>" +
         '<div class="kicker" style="margin-top:14px">Exemple de réponse</div><p class="nl">' + esc(it.model) + "</p>" +
