@@ -1,53 +1,127 @@
-[
- {
-  "id": "d1",
-  "layer": "heures",
-  "nl": "De film begint om half acht.",
-  "key": "half acht",
-  "q": "À quelle heure commence le film ?",
-  "options": [
-   "7h30",
-   "8h30",
-   "7h00",
-   "8h00"
-  ],
-  "correct": 0,
-  "tip": "« half acht » = une demi-heure AVANT huit heures → 7h30. Le piège le plus classique.",
-  "label": "HEURES & JOURS",
-  "audio": ""
- },
- {
-  "id": "d2",
-  "layer": "liens",
-  "nl": "Ik kom niet naar de training, want ik ben ziek.",
-  "key": "want ik ben ziek",
-  "q": "Pourquoi il ne vient pas à l'entraînement ?",
-  "options": [
-   "Il est malade",
-   "Il a un examen",
-   "Il n'a pas de vélo",
-   "Il est en retard"
-  ],
-  "correct": 0,
-  "tip": "« want » = parce que. La raison arrive juste après.",
-  "label": "MOTS-LIENS",
-  "audio": ""
- },
- {
-  "id": "d3",
-  "layer": "liens",
-  "nl": "Een ticket kost vijftien euro, maar voor kinderen is het gratis.",
-  "key": "maar voor kinderen is het gratis",
-  "q": "Combien paie un enfant ?",
-  "options": [
-   "Rien",
-   "15 €",
-   "5 €",
-   "50 €"
-  ],
-  "correct": 0,
-  "tip": "« maar » = mais. L'info qui compte vient souvent APRÈS « maar ».",
-  "label": "MOTS-LIENS",
-  "audio": ""
- }
-]
+{
+ "audition": [
+  {
+   "id": "a1",
+   "type": "audition",
+   "label": "HEURES & JOURS",
+   "nl": "De film begint om half acht.",
+   "key": "half acht",
+   "q": "À quelle heure commence le film ?",
+   "options": [
+    "7h30",
+    "8h30",
+    "7h00",
+    "8h00"
+   ],
+   "correct": 0,
+   "tip": "« half acht » = une demi-heure AVANT huit heures → 7h30. Le piège le plus classique.",
+   "audio": ""
+  },
+  {
+   "id": "a2",
+   "type": "audition",
+   "label": "MOTS-LIENS",
+   "nl": "Ik kom niet naar de training, want ik ben ziek.",
+   "key": "want ik ben ziek",
+   "q": "Pourquoi il ne vient pas à l'entraînement ?",
+   "options": [
+    "Il est malade",
+    "Il a un examen",
+    "Il n'a pas de vélo",
+    "Il est en retard"
+   ],
+   "correct": 0,
+   "tip": "« want » = parce que. La raison arrive juste après.",
+   "audio": ""
+  },
+  {
+   "id": "a3",
+   "type": "audition",
+   "label": "MOTS-LIENS",
+   "nl": "Een ticket kost vijftien euro, maar voor kinderen is het gratis.",
+   "key": "maar voor kinderen is het gratis",
+   "q": "Combien paie un enfant ?",
+   "options": [
+    "Rien",
+    "15 €",
+    "5 €",
+    "50 €"
+   ],
+   "correct": 0,
+   "tip": "« maar » = mais. L'info qui compte vient souvent APRÈS « maar ».",
+   "audio": ""
+  }
+ ],
+ "lecture": [
+  {
+   "id": "l1",
+   "type": "lecture",
+   "label": "LIRE & COMPARER",
+   "title": "Tekenclub De Kleurdoos",
+   "criteria": [
+    "Lina a 12 ans",
+    "Le mercredi après-midi",
+    "Maximum 5 € par séance",
+    "Près de la gare (pas de voiture)"
+   ],
+   "frags": [
+    {
+     "t": "Voor kinderen van 8 tot 12 jaar.",
+     "c": null
+    },
+    {
+     "t": "Elke woensdag van 14.00 tot 16.00 uur.",
+     "c": null
+    },
+    {
+     "t": "Prijs: 7 euro per keer.",
+     "c": 2
+    },
+    {
+     "t": "Op 5 minuten wandelen van het station.",
+     "c": null
+    }
+   ],
+   "tip": "7 euro > 5 € maximum. Le reste convient : 12 ans est dans « van 8 tot 12 », mercredi 14h-16h, près de la gare."
+  }
+ ],
+ "ecrit": [
+  {
+   "id": "e1",
+   "type": "ecrit",
+   "label": "ÉCRIRE",
+   "task": "Tu invites ton ami néerlandophone Tom à ta fête d'anniversaire.",
+   "fields": [
+    "Quand et où ?",
+    "Qu'est-ce qu'il doit apporter ? Pourquoi ?",
+    "Qu'est-ce que vous allez faire ?"
+   ],
+   "chunks": [
+    "Hallo Tom!",
+    "Ik geef een feestje op … om … uur.",
+    "Het feest is bij mij thuis in …",
+    "Je moet … meebrengen, want …",
+    "We gaan … en daarna …",
+    "Kom je ook?",
+    "Groetjes,"
+   ],
+   "target": 40,
+   "model": "Hallo Tom! Ik geef een feestje op zaterdag 12 juni om 15 uur. Het feest is bij mij thuis in Namen. Je moet je zwemgerief meebrengen, want we gaan zwemmen. Daarna eten we pizza en we dansen. Kom je ook? Groetjes, Sam"
+  }
+ ],
+ "oral": [
+  {
+   "id": "o1",
+   "type": "oral",
+   "label": "PARLER",
+   "prompt": "Hallo, ik ben Lien. Wat ga jij dit weekend doen?",
+   "cues": [
+    "Tu vas à la piscine",
+    "Samedi après-midi",
+    "Avec ton frère"
+   ],
+   "model": "Zaterdagnamiddag ga ik met mijn broer naar het zwembad.",
+   "seconds": 30
+  }
+ ]
+}
