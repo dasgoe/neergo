@@ -1,4 +1,4 @@
-/* NEERGO v0.5 — Success-Bundle: écouter, lire, écrire, parler.
+/* NEERGO v0.7 — Success-Bundle: écouter, lire, écrire, parler.
    Geen accounts. Voortgang op het toestel. Gratis: data/demo.json. Betaald: POST api/unlock (Cloudflare).
    Testfase op GitHub Pages: code TEST-2027 laadt data/pack-test.json (alleen op onderstaande adressen). */
 (function () {
@@ -120,7 +120,7 @@
         '<span class="meter"><i style="width:' + Math.round(done / all.length * 100) + '%"></i></span></span><span class="row-n">' + done + "/" + all.length + "</span></button>";
     });
     html += "</div>";
-    if (!PACK) html += '<button class="textlink" id="toLock">🔒 Tout débloquer avec un code ›</button>';
+    if (!PACK) html += '<div class="codebox"><div><b>Tu as un code ?</b><small>Débloque toutes les séries.</small></div><button class="codebtn" id="toLock">Entrer mon code</button></div>';
     $screen.innerHTML = html;
     each(".row", function (b) { b.onclick = function () { runModule(b.getAttribute("data-m")); }; });
     if (byId("toLock")) byId("toLock").onclick = function () { showLock(); };
@@ -319,6 +319,7 @@
 
   // ---------- start ----------
   $back.onclick = function (e) { e.preventDefault(); showHub(); };
+  window.addEventListener("hashchange", function () { if (location.hash === "#code" && FREE && !PACK) showLock(); });
   paintStats();
   getJSON("data/demo.json").then(function (free) {
     FREE = free;

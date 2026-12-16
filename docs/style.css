@@ -205,3 +205,14 @@ details p { margin-top: 8px; color: var(--muted); }
 .done-hide { display: none !important; }
 .panel .sub { margin-bottom: 20px; }
 .panel .sub.small { margin: 8px 0 0; }
+
+.codebox { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 28px; padding: 16px; background: var(--s1); border-radius: var(--r); }
+.codebox b { display: block; font-weight: 800; }
+.codebox small { color: var(--muted); font-size: .85rem; }
+.codebtn { flex: none; background: var(--text); color: var(--bg); font-weight: 800; padding: 10px 14px; border-radius: 10px; }
+.codebtn:hover { opacity: .9; }
+
+.p-nav .navbtn { color: var(--text); font-size: .95rem; font-weight: 800; padding: 10px 16px; border: 2px solid var(--text); border-radius: 999px; }
+.p-nav .navbtn:hover { background: var(--text); color: var(--bg); }
+.btn.second { background: var(--s1); border: 2px solid var(--text); box-shadow: none; margin-top: 6px; }
+.btn.second:active { transform: none; }
